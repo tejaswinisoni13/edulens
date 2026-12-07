@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "n_rows": 4424,
+    "n_train": 3539,
+    "n_holdout": 885,
+    "classes": [
+      "Dropout",
+      "Enrolled",
+      "Graduate"
+    ],
+    "class_counts": {
+      "Graduate": 2209,
+      "Dropout": 1421,
+      "Enrolled": 794
+    },
+    "cv_folds": 5,
+    "cv_repeats": 1,
+    "test_size": 0.2,
+    "balance": "class_weight",
+    "include_macro": true,
+    "fast": false,
+    "random_state": 42,
+    "models": [
+      "Logistic Regression",
+      "Random Forest",
+      "SVM",
+      "Gradient Boosting",
+      "Ensemble (soft voting)",
+      "Baseline (always the most common outcome)"
+    ],
+    "ensemble_rule": "adopt only if CV macro-F1 gain >= 0.01 and better in >= 60% of folds",
+    "created": "2026-12-05 18:28:16"
+  },
+  "config_hash": "adf24e49c8bfe2f59fa81bb58da2d86475882a92de41f0fbe8aafddeb19f2927",
+  "caveats": [
+    "Data come from one Portuguese higher-education institution; results may not transfer to other colleges or countries.",
+    "'Enrolled' means still studying at the end of the normal course duration. It is not a final outcome, and it is the hardest class to predict.",
+    "Default model settings are used (no hyper-parameter tuning), so scores are a fair baseline, not a ceiling.",
+    "'Debtor' and 'Tuition fees up to date' sit on the enrolment record but may change during the year; the strict early scenario therefore leaves them out (the optional extended scenario and the first-semester scenario use them).",
+    "The economic columns (unemployment, inflation, GDP) describe the enrolment period and can act as a proxy for cohort year.",
+    "Predicted probabilities support faculty judgement; they are not certainties and must not be used as the sole basis for decisions about a student.",
+    "Permutation importance describes what the model uses, not what causes dropout."
+  ],
+  "scenarios": {
+    "early": {
+      "info": {
+        "title": "Early prediction (at admission)",
+        "when": "Can be made at enrolment, before any classes: uses application and background information only.",
+        "uses": "Strict admission columns (application, background, family, economy at enrolment).",
+        "excludes": "Debtor, Tuition fees up to date, and all 1st- and 2nd-semester columns.",
+        "columns_used": [
+          "Marital status",
+          "Application mode",
+          "Application order",
+          "Course",
+          "Daytime/evening attendance",
+          "Previous qualification",
+          "Previous qualification (grade)",
+          "Nacionality",
+          "Mother's qualification",
+          "Father's qualification",
+          "Mother's occupation",
+          "Father's occupation",
+          "Admission grade",
+          "Displaced",
+          "Educational special needs",
+          "Gender",
+          "Scholarship holder",
+          "Age at enrollment",
+          "International",
+          "Unemployment rate",
+          "Inflation rate",
+          "GDP"
+        ],
+        "n_features": 22,
+        "second_semester_columns_used": []
+      },
+      "selected_model": "Gradient Boosting",
+      "best_single_model": "Gradient Boosting",
+      "ensemble": {
+        "adopted": false,
+        "gain": 0.008250343947275973,
+        "fold_win_share": 1.0,
+        "reason": "Ensemble macro-F1 0.560 vs best single model (Gradient Boosting) 0.552: gain +0.008, better in 100% of folds. NOT adopted: it did not improve validated performance by the required margin (>= 0.01 macro-F1 and better in >= 60% of folds).",
+        "ensemble_cv_f1": 0.5598401547181882,
+        "best_single_cv_f1": 0.5515898107709122
+      },
+      "holdout": {
+        "model": "Gradient Boosting",
+        "n_students": 885,
+        "metrics": {
+          "Macro F1": 0.537206849088228,
+          "Macro precision": 0.5383165665665666,
+          "Macro recall": 0.5458766572513426,
+          "Balanced accuracy": 0.5458766572513426,
+          "Accuracy": 0.5728813559322034,
+          "ROC-AUC (OvR macro)": 0.7418444179445114
+        },
+        "macro_f1_ci95": [
+          0.5016738356635152,
+          0.5688647877614037
+        ],
+        "baseline_metrics": {
+          "Macro F1": 0.22205476011052497,
+          "Macro precision": 0.1664783427495292,
+          "Macro recall": 0.3333333333333333,
+          "Balanced accuracy": 0.3333333333333333,
+          "Accuracy": 0.4994350282485876,
+          "ROC-AUC (OvR macro)": 0.5
+        }
+      },
+      "sensitivity": null
+    },
+    "first_semester": {
+      "info": {
+        "title": "First-semester prediction",
+        "when": "Can be made once semester 1 results are in: admission information plus 1st-semester results.",
+        "uses": "All admission columns (including Debtor and Tuition fees up to date) + the six 1st-semester columns.",
+        "excludes": "All 2nd-semester columns.",
+        "columns_used": [
+          "Marital status",
+          "Application mode",
+          "Application order",
+          "Course",
+          "Daytime/evening attendance",
+          "Previous qualification",
+          "Previous qualification (grade)",
+          "Nacionality",
+          "Mother's qualification",
+          "Father's qualification",
+          "Mother's occupation",
+          "Father's occupation",
+          "Admission grade",
+          "Displaced",
+          "Educational special needs",
+          "Debtor",
+          "Tuition fees up to date",
+          "Gender",
+          "Scholarship holder",
+          "Age at enrollment",
+          "International",
+          "Unemployment rate",
+          "Inflation rate",
+          "GDP",
+          "Curricular units 1st sem (credited)",
+          "Curricular units 1st sem (enrolled)",
+          "Curricular units 1st sem (evaluations)",
+          "Curricular units 1st sem (approved)",
+          "Curricular units 1st sem (grade)",
+          "Curricular units 1st sem (without evaluations)"
+        ],
+        "n_features": 30,
+        "second_semester_columns_used": []
+      },
+      "selected_model": "Gradient Boosting",
+      "best_single_model": "Gradient Boosting",
+      "ensemble": {
+        "adopted": false,
+        "gain": 0.006057365652321289,
+        "fold_win_share": 0.8,
+        "reason": "Ensemble macro-F1 0.704 vs best single model (Gradient Boosting) 0.698: gain +0.006, better in 80% of folds. NOT adopted: it did not improve validated performance by the required margin (>= 0.01 macro-F1 and better in >= 60% of folds).",
+        "ensemble_cv_f1": 0.704241238045066,
+        "best_single_cv_f1": 0.6981838723927447
+      },
+      "holdout": {
+        "model": "Gradient Boosting",
+        "n_students": 885,
+        "metrics": {
+          "Macro F1": 0.6583067575534568,
+          "Macro precision": 0.668440241931231,
+          "Macro recall": 0.6679268196713601,
+          "Balanced accuracy": 0.6679268196713601,
+          "Accuracy": 0.6994350282485876,
+          "ROC-AUC (OvR macro)": 0.8612820860403897
+        },
+        "macro_f1_ci95": [
+          0.6254228986298518,
+          0.6884487715229026
+        ],
+        "baseline_metrics": {
+          "Macro F1": 0.22205476011052497,
+          "Macro precision": 0.1664783427495292,
+          "Macro recall": 0.3333333333333333,
+          "Balanced accuracy": 0.3333333333333333,
+          "Accuracy": 0.4994350282485876,
+          "ROC-AUC (OvR macro)": 0.5
+        }
+      },
+      "sensitivity": null
+    }
+  }
+}

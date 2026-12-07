@@ -1,0 +1,2 @@
+Put the raw OULAD CSV files here (studentVle.csv, studentInfo.csv, ...), then run:  python oulad_prep.py
+Do not commit this folder: studentVle.csv is about 433 MB.
